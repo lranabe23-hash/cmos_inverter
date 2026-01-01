@@ -1,0 +1,18 @@
+* CMOS Inverter
+
+VDD vdd 0 1.8
+VIN in 0 PULSE(0 1.8 0 1n 1n 5n 10n)
+
+M1 out in vdd vdd PMOS L=180n W=1u
+M2 out in 0   0   NMOS L=180n W=0.5u
+
+.model NMOS NMOS
+.model PMOS PMOS
+
+.tran 0.1n 40n
+.control
+run
+plot v(in) v(out)
+.endc
+
+.end
